@@ -1,0 +1,9 @@
+node_modules
+out
+release
+.local
+assets
+docs/branding
+docs/verification
+src/main/vendor
+package-lock.json

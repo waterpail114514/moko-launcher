@@ -1,0 +1,27 @@
+{
+  "source": "https://www.mcmod.cn/",
+  "retrievedAt": "2026-11-11T08:47:57.835Z",
+  "sourceNotice": "Source pages state CC BY-NC-SA 3.0; names, aliases and source identifiers only; original articles are not bundled.",
+  "schema": [
+    "kind",
+    "mcmodId",
+    "chinese",
+    "original",
+    "abbreviation"
+  ],
+  "entries": 5581,
+  "byKind": {
+    "mod": 4769,
+    "modpack": 812,
+    "resourcepack": 0,
+    "shader": 0
+  },
+  "bytes": 329771,
+  "gzipBytes": 140312,
+  "sha256": "9c26174cbc8aee11bda96d1cef7a0cab9b017aa8ff57015a7f5348280bbfeadf",
+  "pagesRequested": {
+    "mods": 240,
+    "modpacks": 60
+  },
+  "failures": []
+}

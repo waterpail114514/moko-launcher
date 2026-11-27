@@ -1,0 +1,6 @@
+# Asset authoring only; exported SVG/PNG files have no Python dependency.
+vtracer==0.6.15
+Pillow==12.0.0
+numpy==2.2.6
+# OpenCV 4.10 core API; the authoring host's cv2 runtime is 4.10.0.
+opencv-python==4.10.0.84

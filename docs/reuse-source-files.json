@@ -1,0 +1,72 @@
+{
+  "modmindRevision": "89b6fdc6f377e0fd188a94a9d1424e91e1c0950c",
+  "license": "AGPL-3.0-only",
+  "files": [
+    {
+      "source": "src/main/neoForgeMaven.ts",
+      "destination": "src/main/game.ts",
+      "sourceVersion": "2.0.0-preview.4",
+      "sourceState": "working-tree-2026-11-22",
+      "adaptation": "Reuse NeoForge Maven endpoints and apply Moko's download-source preference to version catalog fallback",
+      "sourceSha256": "7557ead777885ddf2afb35ff9c8ab2c11d5a1d791b8fc97c297877bb72ae8627"
+    },
+    {
+      "source": "src/main/linkApi.ts",
+      "destination": "src/main/modmindNative.ts",
+      "sourceVersion": "2.0.0-preview.2",
+      "sourceState": "working-tree-2026-11-15",
+      "adaptation": "P-256/DER signing and persistent refresh idempotency; native login and loopback implementation follow the client protocol",
+      "sourceSha256": "c5343c4c97c19cd37cb3fa85dfd50cd8b3ede207de70a065f031fbb1c7fc72c3"
+    },
+    {
+      "source": "src/shared/appTheme.ts",
+      "destination": "src/shared/vendor/modmind/appTheme.ts",
+      "sourceSha256": "f75b81b3f79d138268d49987525164c2a59059222d87466fd6179aea5dba19fc"
+    },
+    {
+      "source": "src/main/appearanceMedia.ts",
+      "destination": "src/main/appearanceMedia.ts",
+      "sourceSha256": "f4d28d92e1004e4820ea604bc55ecfc79e67ea602168c6893c54bb33442075a8"
+    },
+    {
+      "source": "src/main/downloadService.ts",
+      "destination": "src/main/vendor/modmind/downloadService.ts",
+      "sourceSha256": "6e32ed77f2b9fa7d980859e44b51e63e0518784ffe0d640be7aeb8b9ddc6555a"
+    },
+    {
+      "source": "src/main/fileLockRetry.ts",
+      "destination": "src/main/vendor/modmind/fileLockRetry.ts",
+      "sourceSha256": "7480c2422e481a27e06667c103fa4c4213536d8e33d7d1365be47488d8cc06d7"
+    },
+    {
+      "source": "src/main/managedToolInstall.ts",
+      "destination": "src/main/vendor/modmind/managedToolInstall.ts",
+      "sourceSha256": "6a0d08949485b5765136408f12f711aed63a2e879fdcfdcd56f877bc509c7f56"
+    },
+    {
+      "source": "src/main/xmclUndiciCompatibility.ts",
+      "destination": "src/main/vendor/modmind/xmclUndiciCompatibility.ts",
+      "sourceSha256": "f7aac6154a6420199db85ef0c07a0c8a0cb2a8d5054e72aa7fb388acedfa8908"
+    },
+    {
+      "source": "src/main/minecraftDownloadNetwork.ts",
+      "destination": "src/main/vendor/modmind/minecraftDownloadNetwork.ts",
+      "sourceSha256": "ece3d7a103777e3043ae7ee6ac75b9f2ebf6bff48935b434a0e8994eaad488cc"
+    },
+    {
+      "source": "src/main/minecraftVersionManifest.ts",
+      "destination": "src/main/vendor/modmind/minecraftVersionManifest.ts",
+      "sourceSha256": "824a2e0fd15d89171dddbabda53f2b6de9be21a68a5edb88e6bc05ff61bcb7f0"
+    },
+    {
+      "source": "feature-plugins/testing/src/main/minecraftTaskRecovery.ts",
+      "destination": "src/main/vendor/modmind/minecraftTaskRecovery.ts",
+      "sourceSha256": "61a9623f02b076a276b9a492c74d8e5b9949101d3096ff1d321c78d6ba4f34c7"
+    },
+    {
+      "source": "src/shared/downloadFailure.ts",
+      "destination": "src/main/vendor/modmind/downloadFailure.ts",
+      "sourceSha256": "4ba578a936574519d0f9c2d6735d7f12c9ffe2c959c7519302bbcd85a69d993d"
+    }
+  ]
+}

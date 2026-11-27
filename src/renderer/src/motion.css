@@ -1,0 +1,294 @@
+:root {
+  --motion-feedback: 220ms;
+  --motion-control: 320ms;
+  --motion-page: 460ms;
+  --motion-settings: 240ms;
+  --motion-dialog: 480ms;
+  --motion-dismiss: 280ms;
+  --motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  view-transition-name: none;
+}
+
+main {
+  view-transition-name: launcher-page;
+}
+
+/* The fixed navigation stays live while the main pane settles into place. */
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(launcher-page) {
+  animation-duration: var(--motion-page);
+  animation-timing-function: var(--motion-ease);
+}
+::view-transition-old(launcher-page) {
+  animation: motion-page-out 200ms ease-out both;
+}
+::view-transition-new(launcher-page) {
+  animation: motion-page-in var(--motion-page) var(--motion-ease) both;
+}
+:root:has(main > .settings-page)::view-transition-group(launcher-page) {
+  animation-duration: var(--motion-settings);
+}
+:root:has(main > .settings-page)::view-transition-old(launcher-page) {
+  animation: motion-fade-in 140ms ease-in reverse both;
+}
+:root:has(main > .settings-page)::view-transition-new(launcher-page) {
+  --settings-start-opacity: 0;
+  animation: motion-settings-in var(--motion-settings) var(--motion-ease) both;
+}
+@keyframes motion-page-out {
+  to {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+@keyframes motion-page-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+.motion-presence {
+  display: contents;
+}
+.settings-scroll[data-navigated] > :is(.settings-panel:not([hidden]), .settings-search-results) {
+  animation: motion-settings-in var(--motion-settings) var(--motion-ease);
+}
+.settings-selection {
+  transition:
+    translate var(--motion-settings) var(--motion-ease),
+    opacity 140ms ease-out;
+}
+.settings-navigation > button strong {
+  transition: color var(--motion-feedback) ease;
+}
+@keyframes motion-settings-in {
+  from {
+    opacity: var(--settings-start-opacity, 0.72);
+    translate: 0 5px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.motion-presence[data-exiting] {
+  pointer-events: none;
+}
+.modal-overlay {
+  animation: motion-fade-in 360ms var(--motion-ease);
+}
+.modal {
+  animation: motion-dialog-in var(--motion-dialog) var(--motion-ease);
+}
+@keyframes motion-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes motion-dialog-in {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+    scale: 0.975;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+    scale: 1;
+  }
+}
+.toast,
+.task-fab,
+.selection-toolbar {
+  animation: motion-float-in 420ms var(--motion-ease);
+}
+@keyframes motion-float-in {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.dropdown {
+  transform-origin: top right;
+  animation: motion-dialog-in 340ms var(--motion-ease);
+}
+
+/* Short stagger, capped after the first few cards so a large library stays ready. */
+.instance-grid > .instance-card {
+  animation: motion-card-in 520ms var(--motion-ease) backwards;
+  animation-delay: 0ms;
+  transition:
+    border-color var(--motion-control) ease,
+    box-shadow var(--motion-control) ease,
+    translate var(--motion-control) var(--motion-ease);
+}
+.instance-grid > .instance-card:nth-child(2) {
+  animation-delay: 30ms;
+}
+.instance-grid > .instance-card:nth-child(3) {
+  animation-delay: 60ms;
+}
+.instance-grid > .instance-card:nth-child(4) {
+  animation-delay: 90ms;
+}
+.instance-grid > .instance-card:nth-child(n + 5) {
+  animation-delay: 120ms;
+}
+@keyframes motion-card-in {
+  from {
+    opacity: 0;
+    translate: 0 9px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+.instance-card:hover {
+  translate: 0 -2px;
+  box-shadow: 0 7px 20px color-mix(in srgb, var(--text) 7%, transparent);
+}
+.instance-card:has(button:active) {
+  translate: 0 0;
+}
+
+:is(
+  .button,
+  .icon-button,
+  .local-connect-button,
+  .sidebar nav > button,
+  .sidebar-account,
+  .segmented button,
+  .tabs button,
+  .location-pills button,
+  .dropdown button,
+  .window-controls button,
+  .settings-navigation > button,
+  .settings-search-result,
+  .mp-choice,
+  .mp-instance-card,
+  .mp-action-row,
+  .task-fab
+) {
+  transition:
+    background-color var(--motion-feedback) ease,
+    color var(--motion-feedback) ease,
+    border-color var(--motion-feedback) ease,
+    box-shadow var(--motion-control) ease,
+    opacity var(--motion-feedback) ease,
+    scale var(--motion-control) var(--motion-ease);
+}
+:is(.button, .icon-button, .local-connect-button, .task-fab):active:not(:disabled) {
+  scale: 0.97;
+  transition-duration: 100ms;
+}
+.sidebar nav > button {
+  position: relative;
+}
+.sidebar nav > button::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 3px;
+  height: 17px;
+  border-radius: 3px;
+  background: var(--accent);
+  opacity: 0;
+  scale: 1 0.4;
+  transition:
+    opacity var(--motion-control) ease,
+    scale 420ms var(--motion-ease);
+}
+.sidebar nav > button.active::before {
+  opacity: 1;
+  scale: 1;
+}
+.tabs button {
+  position: relative;
+}
+.tabs button.active {
+  border-bottom-color: transparent;
+}
+.tabs button::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent);
+  opacity: 0;
+  scale: 0.55 1;
+  transition:
+    opacity var(--motion-control) ease,
+    scale 420ms var(--motion-ease);
+}
+.tabs button.active::after {
+  opacity: 1;
+  scale: 1;
+}
+:is(input, .select-trigger, textarea, .search) {
+  transition:
+    border-color var(--motion-feedback) ease,
+    box-shadow var(--motion-feedback) ease,
+    background-color var(--motion-feedback) ease;
+}
+:is(input:not([type='checkbox']):not([type='range']), textarea):focus-visible,
+.search:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+.search input:focus-visible {
+  box-shadow: none;
+}
+.toggle {
+  transition: background-color var(--motion-control) ease;
+}
+.toggle span {
+  transition: transform 380ms var(--motion-ease);
+}
+.card-progress span,
+.progress:not(.indeterminate) span {
+  transition: width 480ms var(--motion-ease);
+}
+.task-ring-progress {
+  transition: stroke-dashoffset 480ms var(--motion-ease);
+}
+.card-artwork-action {
+  transition:
+    opacity var(--motion-control) ease,
+    background-color var(--motion-feedback) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  main {
+    view-transition-name: none;
+  }
+  .instance-card:hover {
+    translate: none;
+  }
+  :is(.button, .icon-button, .local-connect-button, .task-fab):active:not(:disabled) {
+    scale: none;
+  }
+}

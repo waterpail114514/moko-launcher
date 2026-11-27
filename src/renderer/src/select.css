@@ -1,0 +1,193 @@
+.select-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-width: 0;
+  max-width: 100%;
+  min-height: 36px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 11px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  -webkit-app-region: no-drag;
+  transition:
+    border-color var(--motion-feedback) ease,
+    background-color var(--motion-feedback) ease;
+}
+.select-trigger > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-trigger > svg {
+  color: var(--muted);
+  transition: rotate var(--motion-control) var(--motion-ease);
+}
+.select-trigger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--muted) 55%, var(--line));
+  background: color-mix(in srgb, var(--hover) 35%, var(--panel));
+}
+.select-trigger[aria-expanded='true'],
+.select-trigger[aria-expanded='true']:hover,
+.select-trigger:focus-visible {
+  border-color: var(--accent);
+}
+.select-trigger[aria-expanded='true'] > svg {
+  rotate: 180deg;
+  color: var(--accent);
+}
+.select-trigger[data-placeholder] > span {
+  color: var(--muted);
+}
+.select-popover {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 5px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow:
+    0 8px 32px color-mix(in srgb, var(--text) 13%, transparent),
+    0 2px 6px #00000008;
+  font-size: 12px;
+  overflow: hidden;
+  -webkit-app-region: no-drag;
+}
+.select-popover:popover-open {
+  display: flex;
+  flex-direction: column;
+  animation: select-appear 180ms var(--motion-ease);
+}
+@keyframes select-appear {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.select-search {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 8px;
+  margin: 0 5px 4px;
+  padding: 5px 2px 8px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
+}
+.select-popover .select-search input {
+  flex: 1;
+  width: 0;
+  min-width: 0;
+  padding: 4px 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-size: 12px;
+}
+.select-popover .select-search input:focus-visible {
+  box-shadow: none;
+}
+.select-search input::placeholder {
+  color: var(--muted);
+}
+.select-search button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--muted);
+}
+.select-search button:hover,
+.select-search button:focus-visible {
+  background: var(--hover);
+  color: var(--text);
+}
+.select-options {
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scroll-padding-block: 4px;
+}
+.select-options::-webkit-scrollbar {
+  width: 5px;
+}
+.select-options::-webkit-scrollbar-thumb {
+  border: 0;
+  border-radius: 8px;
+  background: color-mix(in srgb, var(--muted) 35%, transparent);
+}
+.select-options::-webkit-scrollbar-track {
+  background: transparent;
+}
+.select-options::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.select-option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 33px;
+  padding: 8px 10px;
+  border-radius: 7px;
+  cursor: pointer;
+  user-select: none;
+}
+.select-option > span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.select-option[aria-selected='true'] {
+  color: var(--accent);
+  font-weight: 500;
+}
+.select-option[data-active='true'] {
+  background: var(--hover);
+}
+.select-option[aria-selected='true'][data-active='true'] {
+  background: var(--accent-soft);
+}
+.select-option[aria-disabled='true'] {
+  color: var(--muted);
+  opacity: 0.55;
+  cursor: default;
+}
+.select-empty {
+  padding: 24px 10px;
+  color: var(--muted);
+  text-align: center;
+}
+.select-footer {
+  flex-shrink: 0;
+  margin: 4px 5px 0;
+  padding: 7px 4px 3px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .select-popover:popover-open {
+    animation: none;
+  }
+  .select-trigger,
+  .select-trigger > svg {
+    transition: none;
+  }
+}

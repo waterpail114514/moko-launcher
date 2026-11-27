@@ -1,0 +1,127 @@
+{
+  "name": "moko-launcher",
+  "version": "0.3.0",
+  "private": true,
+  "description": "Moko Launcher — Minecraft Java launcher for the ModMind ecosystem",
+  "main": "out/main/index.js",
+  "author": "Moko Launcher contributors",
+  "license": "AGPL-3.0-only",
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "node scripts/clean-build.mjs && electron-vite build",
+    "start": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dist:win": "npm run build && electron-builder --win --dir --publish never",
+    "dist:installer": "npm run build && electron-builder --win nsis --publish never",
+    "build:claim-helper": "node scripts/build-claim-helper.mjs",
+    "build:room-engine": "powershell.exe -NoProfile -File scripts/build-room-engine.ps1"
+  },
+  "dependencies": {
+    "@xmcl/core": "2.15.1",
+    "@xmcl/installer": "6.1.2",
+    "@xmcl/task": "4.1.1",
+    "@xmcl/user": "4.4.2",
+    "dompurify": "3.4.16",
+    "electron-updater": "6.8.9",
+    "marked": "15.0.7",
+    "proper-lockfile": "4.1.2",
+    "semver": "7.8.5",
+    "smol-toml": "1.9.1",
+    "undici": "7.30.0",
+    "yauzl": "2.10.0",
+    "yazl": "3.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.2",
+    "@types/proper-lockfile": "4.1.4",
+    "@types/react": "18.3.18",
+    "@types/react-dom": "18.3.5",
+    "@types/semver": "7.7.1",
+    "@types/yauzl": "2.10.3",
+    "@types/yazl": "3.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "aws4fetch": "1.0.20",
+    "electron": "44.7.2",
+    "electron-builder": "26.15.3",
+    "electron-vite": "3.1.0",
+    "esbuild": "0.25.12",
+    "lucide-react": "0.468.0",
+    "playwright": "1.64.0",
+    "prettier": "3.5.3",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "typescript": "5.7.3",
+    "vite": "6.4.1",
+    "vitest": "4.1.11"
+  },
+  "overrides": {
+    "undici": "$undici"
+  },
+  "build": {
+    "appId": "dev.modmind.moko",
+    "productName": "Moko Launcher",
+    "electronLanguages": [
+      "zh-CN",
+      "zh-TW",
+      "en-US"
+    ],
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**",
+      "package.json",
+      "LICENSE",
+      "SOURCE_DATA_NOTICES.md",
+      "THIRD_PARTY_NOTICES.md"
+    ],
+    "extraResources": [
+      {
+        "from": "assets/runtime/authlib-injector-1.2.8.jar",
+        "to": "skin/authlib-injector-1.2.8.jar"
+      },
+      {
+        "from": "assets/branding/moko-launcher-logo-v11-eyes-256.png",
+        "to": "icon.png"
+      },
+      {
+        "from": "assets/runtime/moko-claim-helper.jar",
+        "to": "claim/moko-claim-helper.jar"
+      },
+      {
+        "from": "assets/runtime/moko-room-engine-win-x64.exe",
+        "to": "multiplayer/moko-room-engine-win-x64.exe"
+      }
+    ],
+    "protocols": [
+      {
+        "name": "Moko Launcher",
+        "schemes": [
+          "mokolauncher"
+        ]
+      }
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/branding/moko.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    },
+    "linux": {
+      "target": "AppImage",
+      "category": "Game",
+      "icon": "assets/branding/moko-launcher-logo-v11-eyes-512.png"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.games"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://etherup.cn-nb1.rains3.com/releases/moko/"
+    }
+  }
+}

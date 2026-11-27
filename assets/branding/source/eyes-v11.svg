@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1254 1254">
+  <title>Hand-refined eye paths for Moko Launcher</title>
+  <defs>
+    <linearGradient id="eye-lash" gradientUnits="userSpaceOnUse" x1="0" y1="710" x2="0" y2="850">
+      <stop offset="0" stop-color="#2b1012" />
+      <stop offset="1" stop-color="#6b1308" />
+    </linearGradient>
+    <linearGradient id="eye-white-left" gradientUnits="userSpaceOnUse" x1="430" y1="775" x2="446" y2="850">
+      <stop offset="0" stop-color="#dbc7cf" />
+      <stop offset="0.54" stop-color="#dfced5" />
+      <stop offset="0.55" stop-color="#fdf5f5" />
+      <stop offset="1" stop-color="#fffafa" />
+    </linearGradient>
+    <linearGradient id="eye-white-right" gradientUnits="userSpaceOnUse" x1="700" y1="739" x2="710" y2="823">
+      <stop offset="0" stop-color="#dbc7cf" />
+      <stop offset="0.42" stop-color="#dfced5" />
+      <stop offset="0.43" stop-color="#fdf5f5" />
+      <stop offset="1" stop-color="#fffafa" />
+    </linearGradient>
+    <linearGradient id="eye-orange" gradientUnits="userSpaceOnUse" x1="0" y1="755" x2="0" y2="865">
+      <stop offset="0" stop-color="#ff4c11" />
+      <stop offset="1" stop-color="#ff5c19" />
+    </linearGradient>
+    <linearGradient id="eye-red" gradientUnits="userSpaceOnUse" x1="0" y1="724" x2="0" y2="824">
+      <stop offset="0" stop-color="#962721" />
+      <stop offset="1" stop-color="#93251c" />
+    </linearGradient>
+    <clipPath id="eye-iris-left-clip">
+      <path d="M457.4 762.2 C479 760 508 765.5 530.7 779.1 C542.3 801.6 550 831.3 543.6 848.7 C529.7 852.1 509.7 856.5 493.8 859.5 C474 842 459 800 457.4 762.2 Z" />
+    </clipPath>
+    <clipPath id="eye-iris-right-clip">
+      <path d="M724.3 724.8 C746.8 717.4 773.4 714.2 797.7 714.6 C811 744.5 815.9 787.8 796.8 816.9 C779.8 819.6 757.8 822.8 742 825 C723.8 805.7 722.9 767.7 724.3 724.8 Z" />
+    </clipPath>
+  </defs>
+  <g id="eyes-hand-refined" aria-label="Hand-refined eye outlines, irises, pupils, and highlights">
+    <!-- Local skin patches clear traced fragments before repainting the eyes. -->
+    <path id="eye-left-cleanup" fill="#fdded6" d="M398 784 C417 767 433 765 439 768 H536 L556 790 L558 873 H433 C412 849 402 816 398 784 Z" />
+    <path id="eye-right-cleanup" fill="#fdded6" d="M710 719 H829 C841 752 837 789 823 821 L807 835 H708 C690 811 684 774 684 745 Z" />
+    <path id="eye-left-crease-cleanup" fill="#fddfd6" d="M444 724 C462 721 478 720 493 723 L501 732 C482 730 465 731 446 733 Z" />
+    <path id="eye-left-crease" fill="none" stroke="#923c2f" stroke-width="2.4" d="M444.5 728.2 C462 724.2 481 724.1 497 728.2" />
+    <path id="eye-right-crease-cleanup" fill="#fddfd6" d="M714.5 688 C731 681.5 747 677 770.3 677.2 L775.8 685.5 C752 683.5 733 689 716.3 697.5 Z" />
+    <path id="eye-right-crease" fill="none" stroke="#903123" stroke-width="2.4" d="M714.8 692.3 C732.2 685.9 751 681.7 772.4 682.7" />
+    <!-- Left and right refer to positions in the image. Curves follow v9. -->
+    <g id="eye-left">
+      <path id="eye-left-white" fill="url(#eye-white-left)" stroke="url(#eye-white-left)" stroke-width="1.8" stroke-linejoin="round" d="M404.1 786.7 C418.6 771.8 441.7 766.8 458.8 765.3 C486.4 762.8 516.6 767.9 536 782.7 C547.9 804.4 556.4 832.1 548.1 850 C530.3 854.4 504.5 859.8 486 863.4 C465 869.5 450.4 862.4 437.6 851.6 C420.3 836.4 409.4 809.1 404.1 786.7 Z" />
+      <path id="eye-left-iris-rim" fill="url(#eye-lash)" d="M442.3 767.2 C466.8 762.2 506.8 763.2 533.3 777.6 C547.5 798.2 557.6 830.8 550.2 850.7 C537.6 855.1 507.6 861.5 488.2 862.3 C461.5 842.8 449.7 804.9 442.3 767.2 Z" />
+      <g clip-path="url(#eye-iris-left-clip)">
+        <path id="eye-left-iris-orange" fill="url(#eye-orange)" d="M451 760 H556 V873 H451 Z" />
+        <path id="eye-left-pupil" fill="url(#eye-red)" d="M451 761 H546 V799.5 C535.5 798.7 527.3 798.5 520.7 799.1 C522.5 806.9 523.7 816.3 521.5 823.1 C518.5 824.2 515.3 824.8 512.1 824.5 C505.7 815.1 500.1 806.2 497.8 799.5 C483.1 802.2 472.7 805.4 460 809.6 Z" />
+      </g>
+      <path id="eye-left-upper-lash" fill="#241216" stroke="#241216" stroke-width="0.8" stroke-linejoin="round" d="M344.7 789.4 C371.4 778.5 392.6 764.1 413 752.6 C451.3 731.9 508.2 737.5 538.6 761.1 L553.3 770.8 C541.2 765.6 531.6 761.6 523.6 759.9 C536.8 767.3 546.5 775.7 554.2 787.1 L532.8 778.9 C500.3 763.8 458.3 763.4 436.9 772 C422.7 776 410.9 781 405.8 788.2 C411 809.1 422.4 830.3 434.9 845.1 C417.4 832.8 403.2 816.1 391.7 804.7 C375.5 799.8 359.9 795.1 344.7 789.4 Z" />
+      <path id="eye-left-lower-lash" fill="#6c180e" d="M478.2 866.1 C496.3 860.3 525.5 854.7 545.4 849.8 C548.1 849.2 549.5 849.6 549.9 850.9 C534.8 855.7 503.4 862.4 481.6 867.2 C479.5 867.6 478.1 867.4 478.2 866.1 Z" />
+      <ellipse id="eye-left-highlight-main" cx="522.9" cy="785.7" rx="8.1" ry="8.5" transform="rotate(-19 522.9 785.7)" fill="#fffafa" />
+      <ellipse id="eye-left-highlight-small" cx="456.8" cy="817.1" rx="6.8" ry="6" transform="rotate(-14 456.8 817.1)" fill="#fdf5f5" />
+    </g>
+    <g id="eye-right">
+      <path id="eye-right-white" fill="url(#eye-white-right)" stroke="url(#eye-white-right)" stroke-width="1.8" stroke-linejoin="round" d="M686.8 747 C708.5 731.8 743.7 721.1 775.3 718.7 C800.9 716.8 822.6 720.5 837.4 730.1 C840.4 761.5 834.6 791.5 815.5 816 C793.7 821.4 758.7 825.1 736.4 826.8 C711 831.5 693.5 799.7 686.8 747 Z" />
+      <path id="eye-right-iris-rim" fill="url(#eye-lash)" d="M709.2 736 C735 724.2 769.6 717 800.2 718.7 C819.2 743.7 825.4 788.8 804.2 818.8 C785.9 822.6 755 826.8 735.3 829.4 C715.9 811 709.9 776.5 709.2 736 Z" />
+      <g clip-path="url(#eye-iris-right-clip)">
+        <path id="eye-right-iris-orange" fill="url(#eye-orange)" d="M716 709 H820 V838 H716 Z" />
+        <path id="eye-right-pupil" fill="url(#eye-red)" d="M718 711 H812 L817 759.6 C803.3 758.4 790.8 757.8 780 758.3 C780.1 766.6 779.5 778 777 784.7 C774.3 786.7 770.4 788.2 767.2 787.9 C760.4 779.1 759.5 768 757.7 758.8 C745.7 760.6 735.1 763.4 723.5 767.4 Z" />
+      </g>
+      <path id="eye-right-upper-lash" fill="#241216" stroke="#241216" stroke-width="0.8" stroke-linejoin="round" d="M664 771.9 C675.8 744.4 699.2 723.2 723.4 711 C752.7 695.8 784.7 690.7 814 693.3 L842.9 685 L830.5 697.5 C851.7 703 873.7 705.7 892.9 702.1 L853.6 739.9 C842.9 763.3 836.1 785.1 824.2 801.4 C831.3 778.3 837.1 751.2 835.1 730.3 C828.9 725.8 821.2 723.2 812.7 721.6 C776.7 713.2 735.5 723.9 708.1 738.9 C691.1 748.3 676.5 759.8 664 771.9 Z" />
+      <path id="eye-right-lower-lash" fill="#6c180e" d="M722.1 829.2 C746.4 824.3 780.4 820.9 800.4 817.1 C805.1 817.6 808 818.3 809.4 819.7 C789.7 823.2 751.6 828 727.8 831 C724.6 831.4 722.4 831.2 722.1 829.2 Z" />
+      <ellipse id="eye-right-highlight" cx="718.8" cy="777" rx="7.4" ry="6.7" transform="rotate(-12 718.8 777)" fill="#fdf5f5" />
+    </g>
+  </g>
+</svg>
