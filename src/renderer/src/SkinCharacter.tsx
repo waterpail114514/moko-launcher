@@ -100,7 +100,9 @@ function Layer({
           x = width / face.w,
           y = height / face.h,
           overlap = `scale(${1 + (2 * faceEdgeOverlap) / width}, ${1 + (2 * faceEdgeOverlap) / height})`,
-          transform = `translate(-50%, -50%) ${face.rotation} translateZ(${((face.z + pad) * scale) / 2}px) ${overlap}`
+          // On a bottom face the last atlas row meets the front of the cuboid.
+          textureFlip = face.name === 'bottom' ? ' scaleY(-1)' : '',
+          transform = `translate(-50%, -50%) ${face.rotation} translateZ(${((face.z + pad) * scale) / 2}px) ${overlap}${textureFlip}`
         return (
           <span
             key={face.name}
